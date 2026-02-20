@@ -91,6 +91,18 @@ If you still hit OOM, reduce further in this order:
 python src/fine-tune-local.py
 ```
 
+## Run Local Full Fine-Tuning (No LoRA)
+
+```bash
+python src/fine-tune-full.py
+```
+
+Example closer to FL per-client data share:
+
+```bash
+python src/fine-tune-full.py --match-fl-client-share --max-steps 20 --seq-length 128
+```
+
 ## Query a Tuned Adapter (CLI)
 
 ```bash

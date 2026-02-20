@@ -1,3 +1,32 @@
+//lora rounds
 flwr run . --stream \
   --run-config "num-server-rounds=10 strategy.fraction-fit=1.0 clients.num-adversarial=1 clients.num-normal=2 train.training-arguments.max-steps=10 train.training-arguments.per-device-train-batch-size=1 train.seq-length=128 model.quantization=4" \
   --federation-config "options.num-supernodes=2 options.backend.client-resources.num-gpus=1.0 options.backend.client-resources.num-cpus=2"
+
+//full fine-tuning
+
+python src/fine-tune-full.py \
+  --num-epochs 1 \
+  --max-steps 1 \
+  --batch-size 1 \
+  --gradient-accumulation-steps 8 \
+  --seq-length 256 \
+  --learning-rate 1e-5
+
+python src/fine-tune-full.py \
+  --num-epochs 1 \
+  --max-steps -1 \
+  --batch-size 1 \
+  --gradient-accumulation-steps 8 \
+  --seq-length 256 \
+  --learning-rate 2e-6
+
+python src/fine-tune-full.py \
+  --max-steps 200 \
+  --batch-size 1 \
+  --gradient-accumulation-steps 8 \
+  --seq-length 256 \
+  --learning-rate 2e-6
+
+
+
