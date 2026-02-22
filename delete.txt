@@ -29,4 +29,136 @@ python src/fine-tune-full.py \
   --learning-rate 2e-6
 
 
+// =====================================================================
+// EXPERIMENT A2: All-Different Sentiment (5 clients x 5 rounds)
+// Each client trains on a DIFFERENT sentiment dataset:
+//   Client 0: rotten_tomatoes
+//   Client 1: imdb
+//   Client 2: amazon_polarity
+//   Client 3: yelp_polarity
+//   Client 4: sst2
+// Standalone FL loop (no Flower). Trains each client sequentially on GPU,
+// aggregates via FedAvg, computes cosine similarity matrices, norms,
+// outlier scores, subspace residuals, PCA embeddings, and evaluates
+// the global model on all 5 sentiment eval sets after each round.
+// Results saved to results/A2_all_different_sentiment_<timestamp>/
+// =====================================================================
 
+// FULL RUN (~30-60 min on 2x RTX 4000)
+// 5 rounds, 2000 samples/client, 10 training steps/client/round, 200 eval samples/dataset
+// --gpu 0 pins everything to GPU 0 so your other app on GPU 1 is untouched
+python src/run_experiment.py \
+  --experiment A2 \
+  --num-rounds 5 \
+  --samples-per-client 2000 \
+  --eval-samples 200 \
+  --batch-size 1 \
+  --seq-length 128 \
+  --max-steps 10 \
+  --quantization 4 \
+  --seed 42 \
+  --gpu 0
+
+// QUICK SMOKE TEST (~5 min) - use this first to check everything works
+// 2 rounds, 100 samples/client, 5 steps/client/round, 50 eval samples/dataset
+python src/run_experiment.py \
+  --experiment A2 \
+  --num-rounds 2 \
+  --samples-per-client 100 \
+  --eval-samples 50 \
+  --batch-size 1 \
+  --seq-length 128 \
+  --max-steps 5 \
+  --quantization 4 \
+  --seed 42 \
+  --gpu 0
+
+// =====================================================================
+// EXPERIMENT A1: Outlier vs IID (4 rotten_tomatoes + 1 amazon_polarity)
+// Clients 0-3 all get rotten_tomatoes (IID cluster).
+// Client 4 gets amazon_polarity (the outlier).
+// Same metrics + eval as A2. Subspace PCA uses clients 0-3 as reference.
+// =====================================================================
+
+python src/run_experiment.py \
+  --experiment A1 \
+  --num-rounds 5 \
+  --samples-per-client 2000 \
+  --eval-samples 200 \
+  --batch-size 1 \
+  --seq-length 128 \
+  --max-steps 10 \
+  --quantization 4 \
+  --seed 42 \
+  --gpu 0
+
+// =====================================================================
+// EXPERIMENT B2: All-Different Generative LM (5 clients x 5 rounds)
+// Each client trains on a DIFFERENT text corpus for next-token prediction:
+//   Client 0: wikitext-2
+//   Client 1: arxiv (ccdv/arxiv-summarization)
+//   Client 2: pubmed (ccdv/pubmed-summarization)
+//   Client 3: billsum
+//   Client 4: code (Nan-Do/code-search-net-python)
+// Same metrics as A-series. Eval uses perplexity instead of accuracy.
+// B-series support is implemented. Run smoke test first.
+// =====================================================================
+
+// B2 SMOKE TEST (~5 min) - run this first to check everything works
+python src/run_experiment.py \
+  --experiment B2 \
+  --num-rounds 2 \
+  --samples-per-client 100 \
+  --eval-samples 50 \
+  --batch-size 1 \
+  --seq-length 128 \
+  --max-steps 5 \
+  --quantization 4 \
+  --seed 42 \
+  --gpu 0
+
+// B2 FULL RUN (~30-60 min)
+python src/run_experiment.py \
+  --experiment B2 \
+  --num-rounds 5 \
+  --samples-per-client 2000 \
+  --eval-samples 200 \
+  --batch-size 1 \
+  --seq-length 128 \
+  --max-steps 10 \
+  --quantization 4 \
+  --seed 42 \
+  --gpu 0
+
+// =====================================================================
+// EXPERIMENT B1: Outlier vs IID Generative LM
+// Clients 0-3 all get wikitext-2 (IID cluster).
+// Client 4 gets code (Nan-Do/code-search-net-python) (the outlier).
+// Same metrics as B2. Subspace PCA uses clients 0-3 as reference.
+// =====================================================================
+
+// B1 SMOKE TEST
+python src/run_experiment.py \
+  --experiment B1 \
+  --num-rounds 2 \
+  --samples-per-client 100 \
+  --eval-samples 50 \
+  --batch-size 1 \
+  --seq-length 128 \
+  --max-steps 5 \
+  --quantization 4 \
+  --seed 42 \
+  --gpu 0
+
+// B1 FULL RUN
+python src/run_experiment.py \
+  --experiment B1 \
+  --num-rounds 5 \
+  --samples-per-client 2000 \
+  --eval-samples 200 \
+  --batch-size 1 \
+  --seq-length 128 \
+  --max-steps 10 \
+  --quantization 4 \
+  --seed 42 \
+  --gpu 0
