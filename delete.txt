@@ -162,3 +162,121 @@ python src/run_experiment.py \
   --quantization 4 \
   --seed 42 \
   --gpu 0
+
+// =====================================================================
+// FLOWER VERSION (A2/B2) - uses built-in Flower FedAvg simulation
+// Runner lives in: Flower version/run_flower_experiment.py
+// Outputs to: ../results/Flower_<experiment_name>_<timestamp>/
+// =====================================================================
+
+// FLOWER A2 SMOKE TEST
+python "Flower version/run_flower_experiment.py" \
+  --experiment A2 \
+  --num-rounds 2 \
+  --samples-per-client 100 \
+  --eval-samples 50 \
+  --batch-size 1 \
+  --seq-length 128 \
+  --max-steps 5 \
+  --quantization 4 \
+  --seed 42 \
+  --gpu 0
+
+// FLOWER A1 SMOKE TEST
+python "Flower version/run_flower_experiment.py" \
+  --experiment A1 \
+  --num-rounds 2 \
+  --samples-per-client 100 \
+  --eval-samples 50 \
+  --batch-size 1 \
+  --seq-length 128 \
+  --max-steps 5 \
+  --quantization 4 \
+  --seed 42 \
+  --gpu 0
+
+// FLOWER A2 FULL RUN
+python "Flower version/run_flower_experiment.py" \
+  --experiment A2 \
+  --num-rounds 5 \
+  --samples-per-client 2000 \
+  --eval-samples 200 \
+  --batch-size 1 \
+  --seq-length 128 \
+  --max-steps 10 \
+  --quantization 4 \
+  --seed 42 \
+  --gpu 0
+
+// FLOWER B2 SMOKE TEST
+python "Flower version/run_flower_experiment.py" \
+  --experiment B2 \
+  --num-rounds 2 \
+  --samples-per-client 100 \
+  --eval-samples 50 \
+  --batch-size 1 \
+  --seq-length 128 \
+  --max-steps 5 \
+  --quantization 4 \
+  --seed 42 \
+  --gpu 0
+
+// FLOWER B1 SMOKE TEST
+python "Flower version/run_flower_experiment.py" \
+  --experiment B1 \
+  --num-rounds 2 \
+  --samples-per-client 100 \
+  --eval-samples 50 \
+  --batch-size 1 \
+  --seq-length 128 \
+  --max-steps 5 \
+  --quantization 4 \
+  --seed 42 \
+  --gpu 0
+
+// FLOWER A1 FULL RUN
+python "Flower version/run_flower_experiment.py" \
+  --experiment A1 \
+  --num-rounds 5 \
+  --samples-per-client 2000 \
+  --eval-samples 200 \
+  --batch-size 1 \
+  --seq-length 128 \
+  --max-steps 10 \
+  --quantization 4 \
+  --seed 42 \
+  --gpu 0
+
+// FLOWER B2 FULL RUN
+python "Flower version/run_flower_experiment.py" \
+  --experiment B2 \
+  --num-rounds 5 \
+  --samples-per-client 2000 \
+  --eval-samples 200 \
+  --batch-size 1 \
+  --seq-length 128 \
+  --max-steps 10 \
+  --quantization 4 \
+  --seed 42 \
+  --gpu 0
+
+// FLOWER B1 FULL RUN
+python "Flower version/run_flower_experiment.py" \
+  --experiment B1 \
+  --num-rounds 5 \
+  --samples-per-client 2000 \
+  --eval-samples 200 \
+  --batch-size 1 \
+  --seq-length 128 \
+  --max-steps 10 \
+  --quantization 4 \
+  --seed 42 \
+  --gpu 0
+
+// QUICK A2 COMPARISON TEST (standalone vs flower, identical tiny config)
+python src/run_experiment.py --experiment A2 --num-rounds 1 --samples-per-client 20 --eval-samples 10 --max-steps 1 --batch-size 1 --seq-length 128 --quantization 4 --seed 42 --gpu 0
+python "Flower version/run_flower_experiment.py" --experiment A2 --num-rounds 1 --samples-per-client 20 --eval-samples 10 --max-steps 1 --batch-size 1 --seq-length 128 --quantization 4 --seed 42 --gpu 0
+
+// QUICK B2 COMPARISON TEST (standalone vs flower, identical tiny config)
+python src/run_experiment.py --experiment B2 --num-rounds 1 --samples-per-client 20 --eval-samples 10 --max-steps 1 --batch-size 1 --seq-length 128 --quantization 4 --seed 42 --gpu 0
+python "Flower version/run_flower_experiment.py" --experiment B2 --num-rounds 1 --samples-per-client 20 --eval-samples 10 --max-steps 1 --batch-size 1 --seq-length 128 --quantization 4 --seed 42 --gpu 0
